@@ -1,0 +1,194 @@
+/* main.css */
+@import "tailwindcss";
+@import "./palettes.css";
+
+@theme static {
+  --font-sans: "Comfortaa", sans-serif;
+  --font-display: "DM Serif Display", serif;
+  --font-serif: "DM Serif Text", serif;
+  --font-kings: "Kings", cursive;
+  --font-poster: "Rye", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-base);
+  color: var(--color-on-base);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+section[id] {
+  scroll-margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Gold rings vanish on a gold block; ink carries the edge there */
+.blk-gold :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* ── Brand book tokens ───────────────────────────────────── */
+/* Straight from the Joker Big Top tokens.json, the same values the
+   tools site (tools.jok3r.win) uses, so every tent is built alike */
+:root {
+  --space-chip: 10px;
+  --space-stack: 16px;
+  --space-gutter: 24px;
+  --space-object: 32px;
+  --space-grid: 56px;
+  --space-block-sm: 72px;
+  --space-block: 120px;
+  --measure: 1120px;
+
+  --radius-poster: 4px;
+  --radius-note: 6px;
+  --radius-input: 10px;
+  --radius-card: 12px;
+  --radius-ticket: 16px;
+  --radius-panel: 20px;
+  --radius-joker: 22px;
+  --radius-pill: 999px;
+
+  --stroke-chip: 2.5px;
+  --stroke-object: 3px;
+  --stroke-feature: 4px;
+  --stroke-picked: 5px;
+
+  --tilt-joker: -7deg;
+  --tilt-note: -2.5deg;
+  --tilt-poster: 2deg;
+  --tilt-sticker: 8deg;
+  --tilt-fan: 12deg;
+}
+
+/* ── Layout ──────────────────────────────────────────────── */
+:root {
+  /* Big-top side curtains and valance scallops (hero + intro curtain) */
+  --curtain-w: 1.5rem;
+  --scallop: 2.5rem;
+}
+@media (min-width: 1024px) {
+  :root { --curtain-w: clamp(4rem, 9.5vw, 8.5rem); --scallop: 5rem; }
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+/* Content under the big top keeps clear of the side curtains */
+.hero .wrap,
+.topbar.wrap {
+  max-width: calc(var(--measure) + 2 * var(--curtain-w));
+  padding-inline: calc(var(--curtain-w) + var(--space-gutter));
+}
+
+/* ── Colour blocks ───────────────────────────────────────── */
+/* Each section is one flat block; children read --blk-fg / --blk-drop */
+.blk {
+  background: var(--blk-bg);
+  color: var(--blk-fg);
+  border-top: var(--stroke-feature) solid var(--color-ink);
+  padding-block: var(--space-block-sm) 80px;
+}
+@media (min-width: 1024px) {
+  .blk { padding-block: var(--space-block); }
+}
+.blk-base    { --blk-bg: var(--color-base);    --blk-fg: var(--color-on-base); --blk-drop: var(--color-drop); }
+.blk-primary { --blk-bg: var(--color-primary); --blk-fg: var(--color-paper);   --blk-drop: var(--color-ink); }
+.blk-gold    { --blk-bg: var(--color-gold);    --blk-fg: var(--color-ink);     --blk-drop: var(--color-ink); }
+.blk-paper   { --blk-bg: var(--color-paper);   --blk-fg: var(--color-ink);     --blk-drop: var(--color-ink); }
+
+/* ── Printed objects: paper, ink outline, hard shadow ────── */
+.stock {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--stroke-object) solid var(--color-ink);
+  box-shadow: 7px 7px 0 var(--blk-drop, var(--color-ink));
+}
+
+/* Pill buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border: var(--stroke-object) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  box-shadow: 5px 5px 0 var(--blk-drop, var(--color-ink));
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--blk-drop, var(--color-ink));
+}
+.btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--blk-drop, var(--color-ink));
+}
+.btn-gold { background: var(--color-gold); }
+/* Disabled sits pressed into its shadow, no fade */
+.btn:disabled {
+  cursor: progress;
+  box-shadow: none;
+  transform: translate(5px, 5px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+
+/* Section headings */
+.sec-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.sec-sub {
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  line-height: 1.35;
+}
+
+/* Stickers: decorative, one per screen at most */
+.sticker {
+  display: inline-block;
+  padding: 5px 14px;
+  border: var(--stroke-object) solid var(--color-ink);
+  border-radius: var(--radius-note);
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-family: var(--font-kings);
+  font-size: 28px;
+  line-height: 1.2;
+  rotate: var(--tilt-sticker);
+}
