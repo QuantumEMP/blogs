@@ -1,0 +1,82 @@
+/**
+ * palettes.css
+ * ─────────────────────────────────────────────────────────────
+ * Four suit decks for the Joker big top. Every deck is flat block
+ * colour only — no tints, gradients or glows. Separation comes from
+ * thick ink outlines and hard offset shadows, like a printed poster.
+ *
+ *   .pal-spade   ♠  Black suit — dark  (navy table, cobalt suit)
+ *   .pal-club    ♣  Black suit — light (paper table, cobalt suit)
+ *   .pal-heart   ♥  Red suit  — dark  (black table, circus red)
+ *   .pal-diamond ♦  Red suit  — light (paper table, circus red)
+ *
+ * Add the class to <html>:  <html class="pal-heart">
+ *
+ * Tokens:
+ *   --color-base     the table: page background and dark blocks
+ *   --color-on-base  text on the table
+ *   --color-primary  the suit colour: red or cobalt
+ *   --color-gold     circus gold, shared by every deck
+ *   --color-paper    card stock
+ *   --color-ink      outlines and text on paper/gold
+ *   --color-drop     hard-shadow colour for things sitting on the table
+ * ─────────────────────────────────────────────────────────────
+ */
+
+/* ── ♥  HEART — default deck (also the :root fallback) ───── */
+:root,
+.pal-heart {
+  color-scheme: dark;
+  --color-base:    #141114;
+  --color-on-base: #ffffff;
+  --color-primary: #e4202c;
+  --color-gold:    #ffc21a;
+  --color-paper:   #ffffff;
+  --color-ink:     #141114;
+  --color-drop:    #e4202c;
+}
+
+/* ── ♠  SPADE — dark blue ────────────────────────────────── */
+.pal-spade {
+  color-scheme: dark;
+  --color-base:    #0b1442;
+  --color-on-base: #ffffff;
+  --color-primary: #2e55ff;
+  --color-gold:    #ffc21a;
+  --color-paper:   #ffffff;
+  --color-ink:     #0b1442;
+  --color-drop:    #2e55ff;
+}
+
+/* ── ♣  CLUB — light blue ────────────────────────────────── */
+.pal-club {
+  color-scheme: light;
+  --color-base:    #ffffff;
+  --color-on-base: #0b1442;
+  --color-primary: #2e55ff;
+  --color-gold:    #ffc21a;
+  --color-paper:   #ffffff;
+  --color-ink:     #0b1442;
+  --color-drop:    #0b1442;
+}
+
+/* ── ♦  DIAMOND — light red ──────────────────────────────── */
+.pal-diamond {
+  color-scheme: light;
+  --color-base:    #ffffff;
+  --color-on-base: #141114;
+  --color-primary: #e4202c;
+  --color-gold:    #ffc21a;
+  --color-paper:   #ffffff;
+  --color-ink:     #141114;
+  --color-drop:    #141114;
+}
+
+/* ── SUIT INKS ───────────────────────────────────────────── */
+/*
+ * Suits printed on card stock keep their real card colours in every deck.
+ *
+ *   <SuitIcon suit="♥" class="suit-red" />
+ */
+.suit-red   { color: #e4202c; }
+.suit-black { color: #0b1442; }

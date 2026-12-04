@@ -1,0 +1,34 @@
+# blog.jok3r.win
+
+Jude's blog, built with [Nuxt 4](https://nuxt.com) and [Nuxt Content](https://content.nuxt.com), styled with Tailwind v4 and the Joker big-top brand tokens.
+
+## Writing a post
+
+Add a Markdown file to `content/blog/`. The file name becomes the URL (`content/blog/my-post.md` → `/blog/my-post`).
+
+```md
+---
+title: My post
+description: One line shown on the home page and in link previews.
+date: 2026-11-30
+tags: [nuxt, css]
+cover: /images/my-post.png   # optional
+draft: true                  # optional, hides the post
+---
+
+Post body in Markdown.
+```
+
+## Commands
+
+```bash
+npm install
+npm run dev        # local dev server at http://localhost:3000
+npm run generate   # static build into .output/public
+npm run preview    # serve the built site
+```
+
+## Styling
+
+- `app/assets/css/main.css`: Tailwind import, fonts, brand tokens, layout and component classes
+- `app/assets/css/palettes.css`: the four suit decks. Change the deck via the class on `<html>` in `nuxt.config.ts` (`pal-heart`, `pal-spade`, `pal-club`, `pal-diamond`).

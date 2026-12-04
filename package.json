@@ -1,0 +1,33 @@
+{
+  "name": "blog-jok3r-win",
+  "version": "1.0.0",
+  "description": "Jude's blog at blog.jok3r.win",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuantumEMP/blogs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/QuantumEMP/blogs/issues"
+  },
+  "homepage": "https://github.com/QuantumEMP/blogs#readme",
+  "dependencies": {
+    "@nuxt/content": "^3.17.0",
+    "better-sqlite3": "^13.2.0",
+    "nuxt": "^4.7.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true,
+  "type": "module"
+}
