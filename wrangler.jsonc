@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jok3r-blog",
+  "compatibility_date": "2026-11-01",
+  // Static site only: `npm run generate` writes everything to .output/public
+  "assets": {
+    "directory": ".output/public",
+    "not_found_handling": "404-page"
+  },
+  // Cloudflare creates the DNS record and certificate for this on deploy,
+  // as long as the jok3r.win zone is on the same Cloudflare account
+  "routes": [
+    { "pattern": "blog.jok3r.win", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
