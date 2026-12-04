@@ -1,0 +1,196 @@
+/* blog.css: blog-specific pieces built from the brand tokens in main.css */
+
+/* ── Chrome ──────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: var(--space-gutter);
+  top: -100px;
+  z-index: 50;
+  padding: 10px 18px;
+  border: var(--stroke-object) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.skip-link:focus { top: var(--space-stack); }
+
+.topbar {
+  background: var(--color-primary);
+  color: var(--color-paper);
+  border-bottom: var(--stroke-feature) solid var(--color-ink);
+}
+.nav-link {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  text-decoration-color: transparent;
+}
+.nav-link:hover,
+.nav-link.router-link-exact-active { text-decoration-color: var(--color-gold); }
+
+/* ── Tag chips ───────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: var(--stroke-chip) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.chip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--color-ink); }
+.chip-lg { padding: 8px 18px; font-size: 1.125rem; }
+.chip-count {
+  min-width: 1.6em;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-gold);
+  text-align: center;
+  font-size: 0.8em;
+}
+
+/* ── Cards ───────────────────────────────────────────────── */
+.post-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.post-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--blk-drop, var(--color-ink));
+}
+.post-card-link { flex: 1; }
+.post-card-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: var(--stroke-object) solid var(--color-ink);
+}
+.surround-card {
+  display: block;
+  padding: var(--space-gutter);
+  border-radius: var(--radius-card);
+}
+.post-cover {
+  display: block;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto var(--space-grid);
+  border-radius: var(--radius-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip, .post-card { transition: none; }
+}
+
+/* ── Post body ───────────────────────────────────────────── */
+.prose {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.prose > * + * { margin-top: 1.25em; }
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+  scroll-margin-top: 1rem;
+}
+.prose h2 { margin-top: 2.2em; font-size: clamp(1.9rem, 4vw, 2.5rem); }
+.prose h3 { margin-top: 1.8em; font-size: clamp(1.5rem, 3vw, 1.85rem); }
+.prose h4 { margin-top: 1.6em; font-size: 1.3rem; }
+.prose h2 a, .prose h3 a, .prose h4 a { text-decoration: none; color: inherit; }
+
+.prose a {
+  color: var(--color-gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.prose a:hover { text-decoration-thickness: 4px; }
+
+.prose strong { font-weight: 700; }
+
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.4em; }
+.prose li::marker { color: var(--color-gold); font-weight: 700; }
+
+.prose blockquote {
+  padding: var(--space-stack) var(--space-gutter);
+  border: var(--stroke-object) solid var(--color-ink);
+  border-radius: var(--radius-note);
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  rotate: calc(var(--tilt-note) / 2);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+.prose blockquote a { color: var(--color-ink); }
+
+.prose hr {
+  border: 0;
+  border-top: var(--stroke-feature) dashed var(--color-gold);
+  margin-block: var(--space-object);
+}
+
+.prose img {
+  border: var(--stroke-object) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: 7px 7px 0 var(--blk-drop, var(--color-ink));
+}
+
+/* Inline code: a small gold chip */
+.prose :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border-radius: var(--radius-poster);
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-size: 0.9em;
+}
+
+/* Code blocks: printed on card stock */
+.prose pre {
+  overflow-x: auto;
+  padding: var(--space-gutter);
+  border: var(--stroke-object) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background: var(--color-paper) !important;
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  box-shadow: 7px 7px 0 var(--blk-drop, var(--color-ink));
+}
+
+/* Tables */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--stroke-object) solid var(--color-ink);
+  font-size: 0.95rem;
+}
+.prose th, .prose td {
+  padding: 10px 14px;
+  border: 2px solid var(--color-ink);
+  text-align: left;
+}
+.prose th { background: var(--color-gold); }

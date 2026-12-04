@@ -3,7 +3,14 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   modules: ['@nuxt/content'],
-  css: ['~/assets/css/main.css'],
+  css: ['~/assets/css/main.css', '~/assets/css/blog.css'],
+  content: {
+    build: {
+      markdown: {
+        highlight: { theme: 'github-light' },
+      },
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },
@@ -24,6 +31,6 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
-    prerender: { crawlLinks: true, routes: ['/'] },
+    prerender: { crawlLinks: true, routes: ['/', '/tags'] },
   },
 })

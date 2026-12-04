@@ -31,4 +31,11 @@ npm run preview    # serve the built site
 ## Styling
 
 - `app/assets/css/main.css`: Tailwind import, fonts, brand tokens, layout and component classes
+- `app/assets/css/blog.css`: blog pieces (top bar, tag chips, post cards, Markdown body styles)
 - `app/assets/css/palettes.css`: the four suit decks. Change the deck via the class on `<html>` in `nuxt.config.ts` (`pal-heart`, `pal-spade`, `pal-club`, `pal-diamond`).
+
+## Pages
+
+- `/`: all published posts, newest first
+- `/blog/<slug>`: a post, with links to the next older and newer posts
+- `/tags` and `/tags/<tag>`: posts grouped by tag
