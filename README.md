@@ -32,10 +32,14 @@ npm run preview    # serve the built site
 
 - `app/assets/css/main.css`: Tailwind import, fonts, brand tokens, layout and component classes
 - `app/assets/css/blog.css`: blog pieces (top bar, tag chips, post cards, Markdown body styles)
-- `app/assets/css/palettes.css`: the four suit decks. Change the deck via the class on `<html>` in `nuxt.config.ts` (`pal-heart`, `pal-spade`, `pal-club`, `pal-diamond`).
+- `app/assets/css/palettes.css`: the four suit decks. Heart is the default; readers can switch decks with the suit buttons in the top bar, and their choice is remembered in their browser.
 
 ## Pages
 
 - `/`: all published posts, newest first
 - `/blog/<slug>`: a post, with links to the next older and newer posts
 - `/tags` and `/tags/<tag>`: posts grouped by tag
+- `/feed.xml`: RSS feed of published posts
+- `/sitemap.xml` and `/robots.txt` for search engines
+
+Every page gets a canonical URL plus Open Graph and Twitter tags. A post's `cover` image doubles as its link preview image. The site URL and name live in `runtimeConfig.public` in `nuxt.config.ts`.

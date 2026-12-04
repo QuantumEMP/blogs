@@ -15,7 +15,14 @@ const { data: surround } = await useAsyncData(`surround-${route.path}`, () =>
 const newer = computed(() => surround.value?.[0])
 const older = computed(() => surround.value?.[1])
 
-useSeoMeta({ title: post.value.title, description: post.value.description })
+usePageSeo({
+  title: post.value.title,
+  description: post.value.description,
+  image: post.value.cover,
+  type: 'article',
+  publishedTime: new Date(post.value.date).toISOString(),
+  tags: post.value.tags,
+})
 </script>
 
 <template>

@@ -7,7 +7,7 @@ const tags = computed(() => {
   for (const p of posts.value ?? []) for (const t of p.tags ?? []) counts.set(t, (counts.get(t) ?? 0) + 1)
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
 })
-useSeoMeta({ title: 'Tags · Jok3r Blog', description: 'Browse posts by tag.' })
+usePageSeo({ title: 'Tags', description: 'Browse posts by tag.' })
 </script>
 
 <template>

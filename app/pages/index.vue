@@ -6,7 +6,7 @@ const { data: posts } = await useAsyncData('posts', () =>
     .order('date', 'DESC')
     .all(),
 )
-useSeoMeta({ title: 'Jok3r Blog', description: 'Notes, builds and write-ups from under the big top.' })
+usePageSeo({})
 </script>
 
 <template>
