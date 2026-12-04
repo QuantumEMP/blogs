@@ -26,6 +26,7 @@ npm install
 npm run dev        # local dev server at http://localhost:3000
 npm run generate   # static build into .output/public
 npm run preview    # serve the built site
+npm run deploy     # build and deploy to Cloudflare (needs `npx wrangler login`)
 ```
 
 ## Styling
@@ -43,3 +44,17 @@ npm run preview    # serve the built site
 - `/sitemap.xml` and `/robots.txt` for search engines
 
 Every page gets a canonical URL plus Open Graph and Twitter tags. A post's `cover` image doubles as its link preview image. The site URL and name live in `runtimeConfig.public` in `nuxt.config.ts`.
+
+## Deploying
+
+The site deploys to Cloudflare as a static-assets Worker named `jok3r-blog`, served at `blog.jok3r.win` (see `wrangler.jsonc`).
+
+**One-time setup (Cloudflare dashboard):**
+
+1. Workers & Pages → Create → Import a repository → pick `QuantumEMP/blogs`.
+2. Build command: `npm run generate`. Deploy command: `npx wrangler deploy`. Production branch: `main`.
+3. Deploy. Wrangler attaches `blog.jok3r.win` as a custom domain and creates its DNS record and certificate, as long as `jok3r.win` is a zone on the same account.
+
+After that, every merge to `main` rebuilds and redeploys automatically, and other branches get preview builds.
+
+**Manual deploy from your machine:** `npx wrangler login` once, then `npm run deploy`.
