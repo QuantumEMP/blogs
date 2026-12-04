@@ -13,7 +13,7 @@ const label = computed(() => posts.value[0]?.tags?.find(t => tagSlug(t) === slug
 if (!posts.value.length) {
   throw createError({ statusCode: 404, statusMessage: 'Tag not found', fatal: true })
 }
-useSeoMeta({ title: () => `#${label.value} · Jok3r Blog`, description: () => `Posts tagged ${label.value}.` })
+usePageSeo({ title: `#${label.value}`, description: `Posts tagged ${label.value}.` })
 </script>
 
 <template>

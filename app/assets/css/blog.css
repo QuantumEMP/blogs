@@ -194,3 +194,37 @@
   text-align: left;
 }
 .prose th { background: var(--color-gold); }
+
+/* ── Deck picker: four playing-card suits ───────────────── */
+.deck-picker { display: flex; gap: 6px; }
+.deck-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: var(--stroke-chip) solid var(--color-ink);
+  border-radius: var(--radius-poster);
+  background: var(--color-paper);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.deck-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--color-ink); }
+.deck-btn[aria-pressed="true"] {
+  background: var(--color-gold);
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-btn { transition: none; }
+}
+
+/* Light decks: gold is too pale on white, so body links and markers take the suit colour */
+.pal-club .prose a,
+.pal-diamond .prose a,
+.pal-club .prose li::marker,
+.pal-diamond .prose li::marker { color: var(--color-primary); }
+.pal-club .prose blockquote a,
+.pal-diamond .prose blockquote a { color: var(--color-ink); }
